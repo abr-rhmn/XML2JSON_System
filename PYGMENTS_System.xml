@@ -147,6 +147,66 @@
         <Parameter name="file_size" />
       </Parameters>
     </Constraint>
+    <Constraint text="file_existence = &quot;missing&quot; =&gt; file_name_format = &quot;na&quot;">
+      <Parameters>
+        <Parameter name="file_existence" />
+        <Parameter name="file_name_format" />
+      </Parameters>
+    </Constraint>
+    <Constraint text="file_existence = &quot;missing&quot; =&gt; file_content = &quot;na&quot;">
+      <Parameters>
+        <Parameter name="file_existence" />
+        <Parameter name="file_content" />
+      </Parameters>
+    </Constraint>
+    <Constraint text="input_source = &quot;file_path&quot; =&gt; file_existence != &quot;na&quot;">
+      <Parameters>
+        <Parameter name="input_source" />
+        <Parameter name="file_existence" />
+      </Parameters>
+    </Constraint>
+    <Constraint text="file_size = &quot;massive&quot; =&gt; file_content != &quot;empty&quot;">
+      <Parameters>
+        <Parameter name="file_size" />
+        <Parameter name="file_content" />
+      </Parameters>
+    </Constraint>
+    <Constraint text="formatter = &quot;invalid&quot; =&gt; formatte_config != &quot;valid_config&quot;">
+      <Parameters>
+        <Parameter name="formatter" />
+        <Parameter name="formatte_config" />
+      </Parameters>
+    </Constraint>
+    <Constraint text="formatte_config = &quot;malformed_syntax&quot; =&gt; formatter != &quot;valid&quot;">
+      <Parameters>
+        <Parameter name="formatte_config" />
+        <Parameter name="formatter" />
+      </Parameters>
+    </Constraint>
+    <Constraint text="output = &quot;restricted&quot; =&gt; output != &quot;file_path&quot;">
+      <Parameters>
+        <Parameter name="output" />
+        <Parameter name="output" />
+      </Parameters>
+    </Constraint>
+    <Constraint text="output = &quot;stdout&quot; =&gt; file_name_format = &quot;na&quot;">
+      <Parameters>
+        <Parameter name="output" />
+        <Parameter name="file_name_format" />
+      </Parameters>
+    </Constraint>
+    <Constraint text="filter = &quot;omited&quot; =&gt; filter != &quot;raise_on_error&quot;">
+      <Parameters>
+        <Parameter name="filter" />
+        <Parameter name="filter" />
+      </Parameters>
+    </Constraint>
+    <Constraint text="file_name_format = &quot;no_ext&quot; =&gt; formatter != &quot;valid&quot;">
+      <Parameters>
+        <Parameter name="file_name_format" />
+        <Parameter name="formatter" />
+      </Parameters>
+    </Constraint>
   </Constraints>
   <Testset doi="3">
     <Testcase TCNo="0">
@@ -155,7 +215,7 @@
       <Value>empty</Value>
       <Value>omitted</Value>
       <Value>omitted</Value>
-      <Value>stdout</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>na</Value>
@@ -166,11 +226,11 @@
     </Testcase>
     <Testcase TCNo="1">
       <Value>2</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>empty</Value>
       <Value>omitted</Value>
-      <Value>valid</Value>
-      <Value>file_path</Value>
+      <Value>omitted</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>na</Value>
@@ -181,11 +241,11 @@
     </Testcase>
     <Testcase TCNo="2">
       <Value>3</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>empty</Value>
       <Value>omitted</Value>
-      <Value>invalid</Value>
-      <Value>restricted</Value>
+      <Value>valid</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>na</Value>
@@ -196,11 +256,11 @@
     </Testcase>
     <Testcase TCNo="3">
       <Value>4</Value>
-      <Value>exists</Value>
+      <Value>na</Value>
       <Value>empty</Value>
       <Value>omitted</Value>
-      <Value>valid</Value>
-      <Value>restricted</Value>
+      <Value>invalid</Value>
+      <Value>stdout</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
@@ -211,33 +271,33 @@
     </Testcase>
     <Testcase TCNo="4">
       <Value>5</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>empty</Value>
       <Value>valid_match</Value>
-      <Value>omitted</Value>
-      <Value>file_path</Value>
+      <Value>valid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>na</Value>
       <Value>invalid</Value>
       <Value>valid_config</Value>
       <Value>ommited</Value>
-      <Value>valid_filter</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="5">
       <Value>6</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>empty</Value>
       <Value>valid_match</Value>
       <Value>invalid</Value>
-      <Value>stdout</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>na</Value>
-      <Value>invalid</Value>
+      <Value>utf16_bom</Value>
       <Value>ommited</Value>
       <Value>invalid_style</Value>
-      <Value>omited</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="6">
       <Value>7</Value>
@@ -245,63 +305,63 @@
       <Value>empty</Value>
       <Value>valid_match</Value>
       <Value>omitted</Value>
-      <Value>file_path</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>na</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>malformed_syntax</Value>
       <Value>invalid_style</Value>
-      <Value>omited</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="7">
       <Value>8</Value>
-      <Value>missing</Value>
+      <Value>na</Value>
       <Value>empty</Value>
       <Value>valid_match</Value>
       <Value>omitted</Value>
-      <Value>restricted</Value>
+      <Value>stdout</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>utf8_standard</Value>
+      <Value>utf16_bom</Value>
       <Value>invalid_key</Value>
       <Value>ommited</Value>
-      <Value>valid_filter</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="8">
       <Value>9</Value>
       <Value>exists</Value>
       <Value>empty</Value>
       <Value>valid_mismatch</Value>
-      <Value>valid</Value>
-      <Value>stdout</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>na</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>invalid_key</Value>
       <Value>valid_builtin</Value>
-      <Value>raise_on_error</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="9">
       <Value>10</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>empty</Value>
       <Value>valid_mismatch</Value>
-      <Value>invalid</Value>
+      <Value>omitted</Value>
       <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>na</Value>
-      <Value>utf8_standard</Value>
+      <Value>invalid</Value>
       <Value>malformed_syntax</Value>
       <Value>ommited</Value>
-      <Value>raise_on_error</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="10">
       <Value>11</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>empty</Value>
       <Value>valid_mismatch</Value>
       <Value>valid</Value>
@@ -311,7 +371,7 @@
       <Value>na</Value>
       <Value>utf16_bom</Value>
       <Value>ommited</Value>
-      <Value>ommited</Value>
+      <Value>valid_builtin</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="11">
@@ -319,30 +379,30 @@
       <Value>na</Value>
       <Value>empty</Value>
       <Value>valid_mismatch</Value>
-      <Value>invalid</Value>
-      <Value>stdout</Value>
+      <Value>valid</Value>
+      <Value>file_path</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>valid_config</Value>
       <Value>invalid_style</Value>
       <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="12">
       <Value>13</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>empty</Value>
       <Value>invalid</Value>
       <Value>invalid</Value>
-      <Value>restricted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>na</Value>
-      <Value>invalid</Value>
+      <Value>utf16_bom</Value>
       <Value>malformed_syntax</Value>
-      <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
+      <Value>ommited</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="13">
       <Value>14</Value>
@@ -350,43 +410,43 @@
       <Value>empty</Value>
       <Value>invalid</Value>
       <Value>omitted</Value>
-      <Value>file_path</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>na</Value>
-      <Value>invalid</Value>
+      <Value>utf8_standard</Value>
       <Value>invalid_key</Value>
-      <Value>valid_builtin</Value>
+      <Value>invalid_style</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="14">
       <Value>15</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>empty</Value>
       <Value>invalid</Value>
       <Value>valid</Value>
-      <Value>stdout</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>na</Value>
-      <Value>utf8_standard</Value>
+      <Value>invalid</Value>
       <Value>valid_config</Value>
-      <Value>invalid_style</Value>
-      <Value>omited</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="15">
       <Value>16</Value>
       <Value>na</Value>
       <Value>empty</Value>
       <Value>invalid</Value>
-      <Value>omitted</Value>
-      <Value>file_path</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>utf16_bom</Value>
+      <Value>invalid</Value>
       <Value>ommited</Value>
-      <Value>valid_builtin</Value>
+      <Value>ommited</Value>
       <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="16">
@@ -394,74 +454,74 @@
       <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>omitted</Value>
-      <Value>invalid</Value>
+      <Value>valid</Value>
       <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>typical</Value>
-      <Value>utf8_standard</Value>
+      <Value>utf16_bom</Value>
       <Value>valid_config</Value>
       <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="17">
       <Value>18</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>omitted</Value>
-      <Value>valid</Value>
-      <Value>stdout</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>massive</Value>
       <Value>invalid</Value>
       <Value>ommited</Value>
-      <Value>ommited</Value>
-      <Value>valid_filter</Value>
+      <Value>valid_builtin</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="18">
       <Value>19</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>omitted</Value>
       <Value>omitted</Value>
-      <Value>restricted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>long_line</Value>
       <Value>utf16_bom</Value>
       <Value>malformed_syntax</Value>
-      <Value>valid_builtin</Value>
-      <Value>omited</Value>
+      <Value>ommited</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="19">
       <Value>20</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>omitted</Value>
-      <Value>invalid</Value>
+      <Value>valid</Value>
       <Value>stdout</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>invalid_key</Value>
       <Value>ommited</Value>
-      <Value>raise_on_error</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="20">
       <Value>21</Value>
       <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>valid_match</Value>
-      <Value>valid</Value>
-      <Value>restricted</Value>
+      <Value>omitted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>massive</Value>
       <Value>invalid</Value>
       <Value>invalid_key</Value>
-      <Value>invalid_style</Value>
+      <Value>valid_builtin</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="21">
@@ -469,139 +529,139 @@
       <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>valid_match</Value>
-      <Value>omitted</Value>
-      <Value>stdout</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>typical</Value>
       <Value>utf8_standard</Value>
       <Value>malformed_syntax</Value>
-      <Value>valid_builtin</Value>
-      <Value>raise_on_error</Value>
+      <Value>ommited</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="22">
       <Value>23</Value>
       <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>valid_match</Value>
-      <Value>invalid</Value>
-      <Value>file_path</Value>
+      <Value>valid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>long_line</Value>
       <Value>utf8_standard</Value>
       <Value>ommited</Value>
-      <Value>ommited</Value>
-      <Value>raise_on_error</Value>
+      <Value>invalid_style</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="23">
       <Value>24</Value>
-      <Value>exists</Value>
+      <Value>na</Value>
       <Value>valid_syntax</Value>
       <Value>valid_match</Value>
-      <Value>valid</Value>
-      <Value>file_path</Value>
+      <Value>omitted</Value>
+      <Value>restricted</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
       <Value>invalid</Value>
       <Value>valid_config</Value>
-      <Value>valid_builtin</Value>
+      <Value>invalid_style</Value>
       <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="24">
       <Value>25</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>valid_mismatch</Value>
       <Value>invalid</Value>
-      <Value>restricted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>long_line</Value>
-      <Value>utf8_standard</Value>
+      <Value>invalid</Value>
       <Value>ommited</Value>
-      <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="25">
       <Value>26</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>valid_mismatch</Value>
       <Value>omitted</Value>
-      <Value>restricted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>typical</Value>
       <Value>utf16_bom</Value>
       <Value>invalid_key</Value>
-      <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
+      <Value>valid_builtin</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="26">
       <Value>27</Value>
       <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>valid_mismatch</Value>
-      <Value>omitted</Value>
-      <Value>stdout</Value>
+      <Value>valid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>massive</Value>
-      <Value>invalid</Value>
+      <Value>utf8_standard</Value>
       <Value>valid_config</Value>
       <Value>ommited</Value>
       <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="27">
       <Value>28</Value>
-      <Value>missing</Value>
+      <Value>na</Value>
       <Value>valid_syntax</Value>
       <Value>valid_mismatch</Value>
-      <Value>omitted</Value>
-      <Value>file_path</Value>
+      <Value>invalid</Value>
+      <Value>stdout</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>invalid</Value>
+      <Value>utf16_bom</Value>
       <Value>malformed_syntax</Value>
       <Value>invalid_style</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="28">
       <Value>29</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>invalid</Value>
-      <Value>valid</Value>
-      <Value>file_path</Value>
+      <Value>omitted</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>typical</Value>
       <Value>utf16_bom</Value>
       <Value>ommited</Value>
-      <Value>ommited</Value>
-      <Value>omited</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="29">
       <Value>30</Value>
       <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>invalid</Value>
-      <Value>invalid</Value>
-      <Value>restricted</Value>
+      <Value>omitted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>long_line</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>valid_config</Value>
-      <Value>ommited</Value>
+      <Value>valid_builtin</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="30">
       <Value>31</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>invalid</Value>
       <Value>invalid</Value>
@@ -609,9 +669,9 @@
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>massive</Value>
-      <Value>utf8_standard</Value>
+      <Value>utf16_bom</Value>
       <Value>invalid_key</Value>
-      <Value>valid_builtin</Value>
+      <Value>invalid_style</Value>
       <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="31">
@@ -619,44 +679,44 @@
       <Value>na</Value>
       <Value>valid_syntax</Value>
       <Value>invalid</Value>
-      <Value>valid</Value>
-      <Value>stdout</Value>
+      <Value>omitted</Value>
+      <Value>file_path</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
       <Value>invalid</Value>
       <Value>malformed_syntax</Value>
-      <Value>ommited</Value>
-      <Value>valid_filter</Value>
+      <Value>valid_builtin</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="32">
       <Value>33</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>omitted</Value>
-      <Value>omitted</Value>
-      <Value>file_path</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>massive</Value>
       <Value>utf16_bom</Value>
       <Value>malformed_syntax</Value>
       <Value>invalid_style</Value>
-      <Value>raise_on_error</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="33">
       <Value>34</Value>
       <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>omitted</Value>
-      <Value>valid</Value>
-      <Value>restricted</Value>
+      <Value>omitted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>typical</Value>
       <Value>invalid</Value>
       <Value>ommited</Value>
-      <Value>valid_builtin</Value>
+      <Value>ommited</Value>
       <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="34">
@@ -665,18 +725,18 @@
       <Value>invalid_syntax</Value>
       <Value>omitted</Value>
       <Value>valid</Value>
-      <Value>stdout</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>long_line</Value>
-      <Value>utf8_standard</Value>
+      <Value>invalid</Value>
       <Value>valid_config</Value>
-      <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
+      <Value>valid_builtin</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="35">
       <Value>36</Value>
-      <Value>exists</Value>
+      <Value>na</Value>
       <Value>invalid_syntax</Value>
       <Value>omitted</Value>
       <Value>invalid</Value>
@@ -684,69 +744,69 @@
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>invalid</Value>
+      <Value>utf8_standard</Value>
       <Value>invalid_key</Value>
       <Value>ommited</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="36">
       <Value>37</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>valid_match</Value>
-      <Value>invalid</Value>
-      <Value>stdout</Value>
+      <Value>valid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>typical</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>invalid_key</Value>
       <Value>valid_builtin</Value>
-      <Value>omited</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="37">
       <Value>38</Value>
-      <Value>na</Value>
-      <Value>invalid_syntax</Value>
-      <Value>valid_match</Value>
-      <Value>invalid</Value>
-      <Value>restricted</Value>
-      <Value>file_path</Value>
-      <Value>no_ext</Value>
-      <Value>massive</Value>
-      <Value>utf8_standard</Value>
-      <Value>valid_config</Value>
-      <Value>invalid_style</Value>
-      <Value>raise_on_error</Value>
-    </Testcase>
-    <Testcase TCNo="38">
-      <Value>39</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>valid_match</Value>
       <Value>omitted</Value>
-      <Value>stdout</Value>
+      <Value>file_path</Value>
+      <Value>file_path</Value>
+      <Value>no_ext</Value>
+      <Value>massive</Value>
+      <Value>utf16_bom</Value>
+      <Value>valid_config</Value>
+      <Value>ommited</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="38">
+      <Value>39</Value>
+      <Value>exists</Value>
+      <Value>invalid_syntax</Value>
+      <Value>valid_match</Value>
+      <Value>invalid</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>typical</Value>
       <Value>invalid</Value>
       <Value>ommited</Value>
-      <Value>ommited</Value>
-      <Value>valid_filter</Value>
+      <Value>valid_builtin</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="39">
       <Value>40</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>valid_match</Value>
-      <Value>valid</Value>
+      <Value>omitted</Value>
       <Value>stdout</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>utf16_bom</Value>
+      <Value>invalid</Value>
       <Value>malformed_syntax</Value>
-      <Value>invalid_style</Value>
+      <Value>valid_builtin</Value>
       <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="40">
@@ -759,9 +819,9 @@
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>long_line</Value>
-      <Value>invalid</Value>
+      <Value>utf8_standard</Value>
       <Value>valid_config</Value>
-      <Value>valid_builtin</Value>
+      <Value>invalid_style</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="41">
@@ -769,12 +829,12 @@
       <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>valid_mismatch</Value>
-      <Value>valid</Value>
-      <Value>file_path</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>massive</Value>
-      <Value>utf8_standard</Value>
+      <Value>invalid</Value>
       <Value>invalid_key</Value>
       <Value>ommited</Value>
       <Value>omited</Value>
@@ -784,45 +844,45 @@
       <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>valid_mismatch</Value>
-      <Value>invalid</Value>
-      <Value>restricted</Value>
+      <Value>omitted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>typical</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>malformed_syntax</Value>
-      <Value>ommited</Value>
+      <Value>invalid_style</Value>
       <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="43">
       <Value>44</Value>
-      <Value>missing</Value>
+      <Value>na</Value>
       <Value>invalid_syntax</Value>
       <Value>valid_mismatch</Value>
-      <Value>omitted</Value>
+      <Value>valid</Value>
       <Value>stdout</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>utf8_standard</Value>
+      <Value>utf16_bom</Value>
       <Value>ommited</Value>
       <Value>valid_builtin</Value>
       <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="44">
       <Value>45</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>invalid</Value>
       <Value>valid</Value>
-      <Value>restricted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>long_line</Value>
-      <Value>utf8_standard</Value>
+      <Value>utf16_bom</Value>
       <Value>invalid_key</Value>
       <Value>ommited</Value>
-      <Value>raise_on_error</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="45">
       <Value>46</Value>
@@ -830,14 +890,14 @@
       <Value>invalid_syntax</Value>
       <Value>invalid</Value>
       <Value>omitted</Value>
-      <Value>stdout</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>massive</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>malformed_syntax</Value>
-      <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
+      <Value>valid_builtin</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="46">
       <Value>47</Value>
@@ -845,119 +905,119 @@
       <Value>invalid_syntax</Value>
       <Value>invalid</Value>
       <Value>omitted</Value>
-      <Value>file_path</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>typical</Value>
-      <Value>utf8_standard</Value>
+      <Value>utf16_bom</Value>
       <Value>valid_config</Value>
-      <Value>valid_builtin</Value>
-      <Value>omited</Value>
+      <Value>ommited</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="47">
       <Value>48</Value>
-      <Value>missing</Value>
+      <Value>na</Value>
       <Value>invalid_syntax</Value>
       <Value>invalid</Value>
-      <Value>invalid</Value>
-      <Value>restricted</Value>
+      <Value>valid</Value>
+      <Value>stdout</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
       <Value>invalid</Value>
       <Value>valid_config</Value>
       <Value>invalid_style</Value>
-      <Value>raise_on_error</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="48">
       <Value>49</Value>
       <Value>exists</Value>
       <Value>na</Value>
       <Value>omitted</Value>
-      <Value>omitted</Value>
-      <Value>file_path</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>long_line</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>invalid_key</Value>
       <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="49">
       <Value>50</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>na</Value>
       <Value>omitted</Value>
-      <Value>invalid</Value>
-      <Value>stdout</Value>
+      <Value>omitted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>massive</Value>
-      <Value>utf8_standard</Value>
+      <Value>invalid</Value>
       <Value>malformed_syntax</Value>
-      <Value>valid_builtin</Value>
+      <Value>invalid_style</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="50">
       <Value>51</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>na</Value>
       <Value>omitted</Value>
       <Value>valid</Value>
-      <Value>file_path</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>typical</Value>
-      <Value>invalid</Value>
+      <Value>utf16_bom</Value>
       <Value>ommited</Value>
-      <Value>invalid_style</Value>
-      <Value>raise_on_error</Value>
+      <Value>ommited</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="51">
       <Value>52</Value>
-      <Value>na</Value>
+      <Value>missing</Value>
       <Value>na</Value>
       <Value>omitted</Value>
       <Value>omitted</Value>
-      <Value>restricted</Value>
+      <Value>stdout</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
       <Value>utf8_standard</Value>
       <Value>valid_config</Value>
       <Value>ommited</Value>
-      <Value>omited</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="52">
       <Value>53</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>na</Value>
       <Value>valid_match</Value>
-      <Value>valid</Value>
-      <Value>stdout</Value>
+      <Value>invalid</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>long_line</Value>
-      <Value>invalid</Value>
+      <Value>utf16_bom</Value>
       <Value>malformed_syntax</Value>
-      <Value>ommited</Value>
-      <Value>valid_filter</Value>
+      <Value>valid_builtin</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="53">
       <Value>54</Value>
       <Value>exists</Value>
       <Value>na</Value>
       <Value>valid_match</Value>
-      <Value>invalid</Value>
+      <Value>omitted</Value>
       <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>long_line</Value>
       <Value>invalid</Value>
       <Value>invalid_key</Value>
-      <Value>valid_builtin</Value>
-      <Value>raise_on_error</Value>
+      <Value>ommited</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="54">
       <Value>55</Value>
@@ -965,26 +1025,26 @@
       <Value>na</Value>
       <Value>valid_match</Value>
       <Value>omitted</Value>
-      <Value>restricted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>massive</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>ommited</Value>
       <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="55">
       <Value>56</Value>
       <Value>missing</Value>
       <Value>na</Value>
       <Value>valid_match</Value>
-      <Value>invalid</Value>
+      <Value>valid</Value>
       <Value>file_path</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>utf8_standard</Value>
+      <Value>invalid</Value>
       <Value>ommited</Value>
       <Value>invalid_style</Value>
       <Value>valid_filter</Value>
@@ -995,59 +1055,59 @@
       <Value>na</Value>
       <Value>valid_mismatch</Value>
       <Value>valid</Value>
-      <Value>stdout</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>typical</Value>
-      <Value>utf8_standard</Value>
+      <Value>invalid</Value>
       <Value>valid_config</Value>
-      <Value>invalid_style</Value>
-      <Value>raise_on_error</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="57">
       <Value>58</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>na</Value>
       <Value>valid_mismatch</Value>
-      <Value>valid</Value>
+      <Value>invalid</Value>
       <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>long_line</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>ommited</Value>
-      <Value>invalid_style</Value>
+      <Value>ommited</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="58">
       <Value>59</Value>
-      <Value>na</Value>
-      <Value>na</Value>
-      <Value>valid_mismatch</Value>
-      <Value>invalid</Value>
-      <Value>stdout</Value>
-      <Value>file_path</Value>
-      <Value>special_chars</Value>
-      <Value>long_line</Value>
-      <Value>invalid</Value>
-      <Value>invalid_key</Value>
-      <Value>valid_builtin</Value>
-      <Value>omited</Value>
-    </Testcase>
-    <Testcase TCNo="59">
-      <Value>60</Value>
       <Value>exists</Value>
       <Value>na</Value>
       <Value>valid_mismatch</Value>
       <Value>valid</Value>
+      <Value>restricted</Value>
+      <Value>file_path</Value>
+      <Value>special_chars</Value>
+      <Value>long_line</Value>
+      <Value>utf16_bom</Value>
+      <Value>invalid_key</Value>
+      <Value>invalid_style</Value>
+      <Value>omited</Value>
+    </Testcase>
+    <Testcase TCNo="59">
+      <Value>60</Value>
+      <Value>missing</Value>
+      <Value>na</Value>
+      <Value>valid_mismatch</Value>
+      <Value>invalid</Value>
       <Value>restricted</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
       <Value>utf16_bom</Value>
       <Value>malformed_syntax</Value>
-      <Value>ommited</Value>
-      <Value>raise_on_error</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="60">
       <Value>61</Value>
@@ -1059,24 +1119,24 @@
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>massive</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>valid_config</Value>
-      <Value>valid_builtin</Value>
-      <Value>omited</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="61">
       <Value>62</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>na</Value>
       <Value>invalid</Value>
       <Value>invalid</Value>
-      <Value>stdout</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>typical</Value>
-      <Value>utf8_standard</Value>
+      <Value>invalid</Value>
       <Value>invalid_key</Value>
-      <Value>ommited</Value>
+      <Value>invalid_style</Value>
       <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="62">
@@ -1084,37 +1144,37 @@
       <Value>exists</Value>
       <Value>na</Value>
       <Value>invalid</Value>
-      <Value>omitted</Value>
-      <Value>stdout</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>long_line</Value>
       <Value>invalid</Value>
       <Value>malformed_syntax</Value>
-      <Value>invalid_style</Value>
-      <Value>raise_on_error</Value>
+      <Value>ommited</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="63">
       <Value>64</Value>
       <Value>missing</Value>
       <Value>na</Value>
       <Value>invalid</Value>
-      <Value>valid</Value>
+      <Value>omitted</Value>
       <Value>stdout</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>invalid</Value>
+      <Value>utf16_bom</Value>
       <Value>invalid_key</Value>
       <Value>valid_builtin</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="64">
       <Value>65</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>na</Value>
       <Value>valid_mismatch</Value>
-      <Value>invalid</Value>
+      <Value>omitted</Value>
       <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
@@ -1129,158 +1189,158 @@
       <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>omitted</Value>
-      <Value>omitted</Value>
-      <Value>stdout</Value>
+      <Value>valid</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>massive</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>invalid_key</Value>
-      <Value>invalid_style</Value>
-      <Value>omited</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="66">
       <Value>67</Value>
       <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>omitted</Value>
-      <Value>omitted</Value>
-      <Value>file_path</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>long_line</Value>
-      <Value>invalid</Value>
+      <Value>utf8_standard</Value>
       <Value>ommited</Value>
-      <Value>ommited</Value>
-      <Value>valid_filter</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="67">
       <Value>68</Value>
       <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>omitted</Value>
-      <Value>valid</Value>
-      <Value>file_path</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>typical</Value>
-      <Value>utf8_standard</Value>
+      <Value>utf16_bom</Value>
       <Value>invalid_key</Value>
       <Value>ommited</Value>
-      <Value>omited</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="68">
       <Value>69</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>valid_mismatch</Value>
-      <Value>valid</Value>
+      <Value>omitted</Value>
       <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>na</Value>
       <Value>utf8_standard</Value>
       <Value>malformed_syntax</Value>
-      <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="69">
       <Value>70</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>valid_match</Value>
-      <Value>invalid</Value>
-      <Value>file_path</Value>
+      <Value>valid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>na</Value>
       <Value>utf16_bom</Value>
       <Value>ommited</Value>
       <Value>invalid_style</Value>
-      <Value>raise_on_error</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="70">
       <Value>71</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>na</Value>
       <Value>invalid</Value>
-      <Value>omitted</Value>
-      <Value>restricted</Value>
+      <Value>valid</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
       <Value>na</Value>
-      <Value>utf16_bom</Value>
+      <Value>invalid</Value>
       <Value>ommited</Value>
       <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="71">
       <Value>72</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>invalid</Value>
+      <Value>omitted</Value>
+      <Value>file_path</Value>
+      <Value>file_path</Value>
+      <Value>no_ext</Value>
+      <Value>na</Value>
+      <Value>utf8_standard</Value>
+      <Value>ommited</Value>
+      <Value>ommited</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="72">
+      <Value>73</Value>
+      <Value>exists</Value>
+      <Value>invalid_syntax</Value>
+      <Value>valid_mismatch</Value>
       <Value>omitted</Value>
       <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>na</Value>
-      <Value>utf8_standard</Value>
-      <Value>ommited</Value>
-      <Value>ommited</Value>
-      <Value>raise_on_error</Value>
-    </Testcase>
-    <Testcase TCNo="72">
-      <Value>73</Value>
-      <Value>missing</Value>
-      <Value>invalid_syntax</Value>
-      <Value>valid_mismatch</Value>
-      <Value>omitted</Value>
-      <Value>stdout</Value>
-      <Value>file_path</Value>
-      <Value>no_ext</Value>
-      <Value>na</Value>
       <Value>invalid</Value>
       <Value>valid_config</Value>
-      <Value>ommited</Value>
-      <Value>omited</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="73">
       <Value>74</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>na</Value>
-      <Value>valid_mismatch</Value>
       <Value>invalid</Value>
+      <Value>omitted</Value>
       <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>na</Value>
-      <Value>utf8_standard</Value>
+      <Value>utf16_bom</Value>
       <Value>valid_config</Value>
-      <Value>ommited</Value>
-      <Value>valid_filter</Value>
+      <Value>valid_builtin</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="74">
       <Value>75</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>invalid</Value>
-      <Value>invalid</Value>
-      <Value>stdout</Value>
+      <Value>valid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>na</Value>
       <Value>invalid</Value>
       <Value>ommited</Value>
-      <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
+      <Value>ommited</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="75">
       <Value>76</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>valid_match</Value>
       <Value>valid</Value>
-      <Value>restricted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>na</Value>
@@ -1291,33 +1351,33 @@
     </Testcase>
     <Testcase TCNo="76">
       <Value>77</Value>
-      <Value>missing</Value>
+      <Value>exists</Value>
       <Value>na</Value>
-      <Value>omitted</Value>
+      <Value>invalid</Value>
       <Value>omitted</Value>
       <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>na</Value>
-      <Value>invalid</Value>
+      <Value>utf8_standard</Value>
       <Value>valid_config</Value>
       <Value>invalid_style</Value>
       <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="77">
       <Value>78</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>na</Value>
       <Value>valid_match</Value>
-      <Value>valid</Value>
-      <Value>restricted</Value>
+      <Value>omitted</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>typical</Value>
-      <Value>utf16_bom</Value>
+      <Value>utf8_standard</Value>
       <Value>valid_config</Value>
-      <Value>ommited</Value>
-      <Value>omited</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="78">
       <Value>79</Value>
@@ -1325,21 +1385,21 @@
       <Value>invalid_syntax</Value>
       <Value>valid_match</Value>
       <Value>invalid</Value>
-      <Value>stdout</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>long_line</Value>
-      <Value>utf8_standard</Value>
+      <Value>utf16_bom</Value>
       <Value>malformed_syntax</Value>
-      <Value>invalid_style</Value>
-      <Value>omited</Value>
+      <Value>ommited</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="79">
       <Value>80</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>na</Value>
       <Value>omitted</Value>
-      <Value>omitted</Value>
+      <Value>invalid</Value>
       <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>standard_ext</Value>
@@ -1347,44 +1407,44 @@
       <Value>invalid</Value>
       <Value>malformed_syntax</Value>
       <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="80">
       <Value>81</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>valid_match</Value>
-      <Value>valid</Value>
+      <Value>invalid</Value>
       <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>massive</Value>
       <Value>utf16_bom</Value>
       <Value>malformed_syntax</Value>
-      <Value>ommited</Value>
-      <Value>raise_on_error</Value>
+      <Value>valid_builtin</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="81">
       <Value>82</Value>
       <Value>exists</Value>
-      <Value>valid_syntax</Value>
+      <Value>na</Value>
       <Value>valid_mismatch</Value>
       <Value>invalid</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
-      <Value>file_path</Value>
-      <Value>no_ext</Value>
+      <Value>special_chars</Value>
       <Value>typical</Value>
-      <Value>invalid</Value>
+      <Value>utf8_standard</Value>
       <Value>ommited</Value>
-      <Value>valid_builtin</Value>
-      <Value>omited</Value>
+      <Value>ommited</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="82">
       <Value>83</Value>
       <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>invalid</Value>
-      <Value>invalid</Value>
+      <Value>valid</Value>
       <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
@@ -1392,126 +1452,126 @@
       <Value>invalid</Value>
       <Value>ommited</Value>
       <Value>ommited</Value>
-      <Value>omited</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="83">
       <Value>84</Value>
       <Value>exists</Value>
-      <Value>na</Value>
+      <Value>valid_syntax</Value>
       <Value>invalid</Value>
-      <Value>valid</Value>
-      <Value>stdout</Value>
+      <Value>omitted</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>long_line</Value>
       <Value>utf16_bom</Value>
       <Value>ommited</Value>
-      <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="84">
       <Value>85</Value>
-      <Value>na</Value>
-      <Value>valid_syntax</Value>
+      <Value>exists</Value>
+      <Value>invalid_syntax</Value>
       <Value>omitted</Value>
-      <Value>invalid</Value>
-      <Value>restricted</Value>
+      <Value>valid</Value>
       <Value>file_path</Value>
-      <Value>special_chars</Value>
+      <Value>file_path</Value>
+      <Value>standard_ext</Value>
       <Value>massive</Value>
-      <Value>utf16_bom</Value>
+      <Value>invalid</Value>
       <Value>valid_config</Value>
-      <Value>valid_builtin</Value>
-      <Value>raise_on_error</Value>
+      <Value>ommited</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="85">
       <Value>86</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>na</Value>
       <Value>valid_match</Value>
       <Value>omitted</Value>
-      <Value>stdout</Value>
+      <Value>restricted</Value>
       <Value>file_path</Value>
-      <Value>no_ext</Value>
+      <Value>standard_ext</Value>
       <Value>long_line</Value>
-      <Value>utf8_standard</Value>
+      <Value>utf16_bom</Value>
       <Value>valid_config</Value>
-      <Value>invalid_style</Value>
-      <Value>raise_on_error</Value>
+      <Value>ommited</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="86">
       <Value>87</Value>
       <Value>exists</Value>
       <Value>invalid_syntax</Value>
       <Value>invalid</Value>
-      <Value>valid</Value>
-      <Value>restricted</Value>
+      <Value>invalid</Value>
       <Value>file_path</Value>
-      <Value>standard_ext</Value>
+      <Value>file_path</Value>
+      <Value>no_ext</Value>
       <Value>typical</Value>
       <Value>utf8_standard</Value>
       <Value>malformed_syntax</Value>
-      <Value>invalid_style</Value>
+      <Value>valid_builtin</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="87">
       <Value>88</Value>
+      <Value>exists</Value>
       <Value>na</Value>
-      <Value>invalid_syntax</Value>
       <Value>valid_mismatch</Value>
-      <Value>valid</Value>
-      <Value>stdout</Value>
+      <Value>invalid</Value>
       <Value>file_path</Value>
-      <Value>standard_ext</Value>
+      <Value>file_path</Value>
+      <Value>special_chars</Value>
       <Value>massive</Value>
       <Value>invalid</Value>
       <Value>malformed_syntax</Value>
-      <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="88">
       <Value>89</Value>
       <Value>exists</Value>
-      <Value>valid_syntax</Value>
+      <Value>na</Value>
       <Value>valid_mismatch</Value>
       <Value>invalid</Value>
       <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>long_line</Value>
-      <Value>invalid</Value>
+      <Value>utf8_standard</Value>
       <Value>malformed_syntax</Value>
       <Value>valid_builtin</Value>
-      <Value>raise_on_error</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="89">
       <Value>90</Value>
-      <Value>missing</Value>
+      <Value>na</Value>
       <Value>valid_syntax</Value>
-      <Value>omitted</Value>
-      <Value>valid</Value>
-      <Value>restricted</Value>
-      <Value>stdin</Value>
-      <Value>na</Value>
-      <Value>na</Value>
-      <Value>utf8_standard</Value>
-      <Value>ommited</Value>
-      <Value>invalid_style</Value>
-      <Value>omited</Value>
-    </Testcase>
-    <Testcase TCNo="90">
-      <Value>91</Value>
-      <Value>na</Value>
-      <Value>na</Value>
       <Value>omitted</Value>
       <Value>omitted</Value>
       <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>invalid</Value>
+      <Value>ommited</Value>
+      <Value>invalid_style</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="90">
+      <Value>91</Value>
+      <Value>exists</Value>
+      <Value>na</Value>
+      <Value>omitted</Value>
+      <Value>invalid</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>no_ext</Value>
       <Value>massive</Value>
       <Value>utf8_standard</Value>
       <Value>invalid_key</Value>
-      <Value>invalid_style</Value>
+      <Value>valid_builtin</Value>
       <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="91">
@@ -1519,36 +1579,81 @@
       <Value>exists</Value>
       <Value>valid_syntax</Value>
       <Value>valid_match</Value>
-      <Value>valid</Value>
+      <Value>invalid</Value>
       <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>long_line</Value>
-      <Value>utf16_bom</Value>
+      <Value>invalid</Value>
       <Value>invalid_key</Value>
-      <Value>invalid_style</Value>
+      <Value>ommited</Value>
       <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="92">
       <Value>93</Value>
       <Value>missing</Value>
-      <Value>invalid_syntax</Value>
+      <Value>na</Value>
       <Value>valid_mismatch</Value>
-      <Value>omitted</Value>
-      <Value>file_path</Value>
+      <Value>valid</Value>
+      <Value>restricted</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
       <Value>invalid</Value>
       <Value>invalid_key</Value>
-      <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
+      <Value>ommited</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="93">
       <Value>94</Value>
       <Value>exists</Value>
       <Value>empty</Value>
+      <Value>valid_mismatch</Value>
       <Value>invalid</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>invalid</Value>
+      <Value>ommited</Value>
+      <Value>ommited</Value>
+      <Value>omited</Value>
+    </Testcase>
+    <Testcase TCNo="94">
+      <Value>95</Value>
+      <Value>exists</Value>
+      <Value>na</Value>
+      <Value>invalid</Value>
+      <Value>valid</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>valid_config</Value>
+      <Value>invalid_style</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="95">
+      <Value>96</Value>
+      <Value>missing</Value>
+      <Value>na</Value>
+      <Value>omitted</Value>
+      <Value>invalid</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>ommited</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
+    </Testcase>
+    <Testcase TCNo="96">
+      <Value>97</Value>
+      <Value>missing</Value>
+      <Value>na</Value>
+      <Value>valid_mismatch</Value>
       <Value>omitted</Value>
       <Value>stdout</Value>
       <Value>stdin</Value>
@@ -1557,134 +1662,104 @@
       <Value>utf8_standard</Value>
       <Value>ommited</Value>
       <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
-    </Testcase>
-    <Testcase TCNo="94">
-      <Value>95</Value>
-      <Value>missing</Value>
-      <Value>valid_syntax</Value>
-      <Value>omitted</Value>
-      <Value>valid</Value>
-      <Value>stdout</Value>
-      <Value>file_path</Value>
-      <Value>standard_ext</Value>
-      <Value>na</Value>
-      <Value>utf8_standard</Value>
-      <Value>valid_config</Value>
-      <Value>ommited</Value>
       <Value>omited</Value>
-    </Testcase>
-    <Testcase TCNo="95">
-      <Value>96</Value>
-      <Value>missing</Value>
-      <Value>invalid_syntax</Value>
-      <Value>omitted</Value>
-      <Value>valid</Value>
-      <Value>restricted</Value>
-      <Value>file_path</Value>
-      <Value>standard_ext</Value>
-      <Value>na</Value>
-      <Value>utf16_bom</Value>
-      <Value>invalid_key</Value>
-      <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
-    </Testcase>
-    <Testcase TCNo="96">
-      <Value>97</Value>
-      <Value>missing</Value>
-      <Value>valid_syntax</Value>
-      <Value>valid_match</Value>
-      <Value>omitted</Value>
-      <Value>file_path</Value>
-      <Value>file_path</Value>
-      <Value>no_ext</Value>
-      <Value>na</Value>
-      <Value>utf8_standard</Value>
-      <Value>invalid_key</Value>
-      <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="97">
       <Value>98</Value>
       <Value>missing</Value>
-      <Value>empty</Value>
-      <Value>valid_mismatch</Value>
-      <Value>omitted</Value>
-      <Value>file_path</Value>
-      <Value>file_path</Value>
-      <Value>special_chars</Value>
       <Value>na</Value>
       <Value>invalid</Value>
-      <Value>invalid_key</Value>
+      <Value>valid</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf8_standard</Value>
+      <Value>ommited</Value>
       <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="98">
       <Value>99</Value>
       <Value>missing</Value>
       <Value>na</Value>
-      <Value>omitted</Value>
+      <Value>valid_match</Value>
       <Value>valid</Value>
-      <Value>restricted</Value>
-      <Value>file_path</Value>
-      <Value>no_ext</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
       <Value>na</Value>
-      <Value>invalid</Value>
-      <Value>malformed_syntax</Value>
-      <Value>ommited</Value>
-      <Value>raise_on_error</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>valid_config</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="99">
       <Value>100</Value>
       <Value>missing</Value>
       <Value>na</Value>
       <Value>valid_mismatch</Value>
-      <Value>omitted</Value>
-      <Value>stdout</Value>
+      <Value>valid</Value>
       <Value>file_path</Value>
-      <Value>special_chars</Value>
+      <Value>stdin</Value>
       <Value>na</Value>
-      <Value>utf8_standard</Value>
-      <Value>malformed_syntax</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>valid_config</Value>
       <Value>ommited</Value>
       <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="100">
       <Value>101</Value>
+      <Value>missing</Value>
       <Value>na</Value>
-      <Value>invalid_syntax</Value>
+      <Value>invalid</Value>
+      <Value>omitted</Value>
+      <Value>restricted</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>invalid</Value>
+      <Value>valid_config</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
+    </Testcase>
+    <Testcase TCNo="101">
+      <Value>102</Value>
+      <Value>missing</Value>
+      <Value>na</Value>
+      <Value>omitted</Value>
+      <Value>valid</Value>
+      <Value>file_path</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf8_standard</Value>
+      <Value>invalid_key</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="102">
+      <Value>103</Value>
+      <Value>missing</Value>
+      <Value>na</Value>
       <Value>valid_match</Value>
       <Value>invalid</Value>
       <Value>stdout</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>utf16_bom</Value>
+      <Value>invalid</Value>
       <Value>invalid_key</Value>
       <Value>invalid_style</Value>
-      <Value>omited</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
-    <Testcase TCNo="101">
-      <Value>102</Value>
-      <Value>exists</Value>
-      <Value>empty</Value>
-      <Value>valid_match</Value>
-      <Value>invalid</Value>
-      <Value>restricted</Value>
-      <Value>file_path</Value>
-      <Value>no_ext</Value>
-      <Value>na</Value>
-      <Value>utf16_bom</Value>
-      <Value>valid_config</Value>
-      <Value>ommited</Value>
-      <Value>valid_filter</Value>
-    </Testcase>
-    <Testcase TCNo="102">
-      <Value>103</Value>
+    <Testcase TCNo="103">
+      <Value>104</Value>
       <Value>missing</Value>
-      <Value>empty</Value>
-      <Value>invalid</Value>
-      <Value>invalid</Value>
+      <Value>na</Value>
+      <Value>omitted</Value>
+      <Value>omitted</Value>
       <Value>file_path</Value>
       <Value>stdin</Value>
       <Value>na</Value>
@@ -1692,124 +1767,109 @@
       <Value>invalid</Value>
       <Value>malformed_syntax</Value>
       <Value>valid_builtin</Value>
-      <Value>raise_on_error</Value>
-    </Testcase>
-    <Testcase TCNo="103">
-      <Value>104</Value>
-      <Value>missing</Value>
-      <Value>empty</Value>
-      <Value>valid_match</Value>
-      <Value>valid</Value>
-      <Value>file_path</Value>
-      <Value>file_path</Value>
-      <Value>standard_ext</Value>
-      <Value>na</Value>
-      <Value>invalid</Value>
-      <Value>ommited</Value>
-      <Value>valid_builtin</Value>
-      <Value>raise_on_error</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="104">
       <Value>105</Value>
-      <Value>exists</Value>
-      <Value>valid_syntax</Value>
+      <Value>missing</Value>
+      <Value>na</Value>
+      <Value>valid_match</Value>
       <Value>omitted</Value>
-      <Value>invalid</Value>
-      <Value>stdout</Value>
-      <Value>file_path</Value>
-      <Value>no_ext</Value>
-      <Value>long_line</Value>
-      <Value>utf16_bom</Value>
+      <Value>restricted</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf8_standard</Value>
+      <Value>malformed_syntax</Value>
       <Value>ommited</Value>
-      <Value>ommited</Value>
-      <Value>raise_on_error</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="105">
       <Value>106</Value>
+      <Value>missing</Value>
       <Value>na</Value>
-      <Value>valid_syntax</Value>
-      <Value>valid_match</Value>
-      <Value>omitted</Value>
-      <Value>file_path</Value>
-      <Value>file_path</Value>
-      <Value>standard_ext</Value>
-      <Value>massive</Value>
+      <Value>invalid</Value>
+      <Value>invalid</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
       <Value>utf8_standard</Value>
+      <Value>malformed_syntax</Value>
       <Value>ommited</Value>
-      <Value>invalid_style</Value>
-      <Value>raise_on_error</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="106">
       <Value>107</Value>
       <Value>na</Value>
-      <Value>invalid_syntax</Value>
-      <Value>invalid</Value>
-      <Value>omitted</Value>
-      <Value>file_path</Value>
-      <Value>file_path</Value>
-      <Value>special_chars</Value>
-      <Value>long_line</Value>
-      <Value>utf16_bom</Value>
-      <Value>valid_config</Value>
-      <Value>ommited</Value>
-      <Value>valid_filter</Value>
-    </Testcase>
-    <Testcase TCNo="107">
-      <Value>108</Value>
-      <Value>exists</Value>
-      <Value>invalid_syntax</Value>
-      <Value>omitted</Value>
-      <Value>omitted</Value>
-      <Value>stdout</Value>
-      <Value>file_path</Value>
-      <Value>no_ext</Value>
-      <Value>typical</Value>
-      <Value>utf16_bom</Value>
-      <Value>valid_config</Value>
-      <Value>valid_builtin</Value>
-      <Value>raise_on_error</Value>
-    </Testcase>
-    <Testcase TCNo="108">
-      <Value>109</Value>
-      <Value>na</Value>
       <Value>na</Value>
       <Value>valid_match</Value>
       <Value>invalid</Value>
       <Value>stdout</Value>
-      <Value>file_path</Value>
-      <Value>no_ext</Value>
-      <Value>massive</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf8_standard</Value>
+      <Value>ommited</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="107">
+      <Value>108</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>omitted</Value>
+      <Value>valid</Value>
+      <Value>restricted</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>valid_config</Value>
+      <Value>valid_builtin</Value>
+      <Value>omited</Value>
+    </Testcase>
+    <Testcase TCNo="108">
+      <Value>109</Value>
+      <Value>na</Value>
+      <Value>valid_syntax</Value>
+      <Value>valid_mismatch</Value>
+      <Value>valid</Value>
+      <Value>restricted</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
       <Value>invalid</Value>
       <Value>invalid_key</Value>
-      <Value>valid_builtin</Value>
+      <Value>ommited</Value>
       <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="109">
       <Value>110</Value>
       <Value>na</Value>
-      <Value>valid_syntax</Value>
-      <Value>valid_match</Value>
-      <Value>valid</Value>
+      <Value>na</Value>
+      <Value>invalid</Value>
+      <Value>omitted</Value>
       <Value>file_path</Value>
-      <Value>file_path</Value>
-      <Value>no_ext</Value>
-      <Value>typical</Value>
-      <Value>utf8_standard</Value>
-      <Value>ommited</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>invalid_key</Value>
       <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="110">
       <Value>111</Value>
       <Value>na</Value>
-      <Value>empty</Value>
-      <Value>invalid</Value>
-      <Value>invalid</Value>
-      <Value>stdout</Value>
-      <Value>file_path</Value>
-      <Value>standard_ext</Value>
+      <Value>invalid_syntax</Value>
+      <Value>valid_match</Value>
+      <Value>omitted</Value>
+      <Value>restricted</Value>
+      <Value>stdin</Value>
       <Value>na</Value>
-      <Value>utf16_bom</Value>
+      <Value>na</Value>
+      <Value>utf8_standard</Value>
       <Value>malformed_syntax</Value>
       <Value>ommited</Value>
       <Value>valid_filter</Value>
@@ -1817,152 +1877,437 @@
     <Testcase TCNo="111">
       <Value>112</Value>
       <Value>na</Value>
-      <Value>valid_syntax</Value>
+      <Value>na</Value>
+      <Value>valid_mismatch</Value>
+      <Value>omitted</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
       <Value>invalid</Value>
-      <Value>invalid</Value>
-      <Value>file_path</Value>
-      <Value>file_path</Value>
-      <Value>special_chars</Value>
-      <Value>massive</Value>
-      <Value>invalid</Value>
-      <Value>invalid_key</Value>
-      <Value>invalid_style</Value>
-      <Value>raise_on_error</Value>
+      <Value>malformed_syntax</Value>
+      <Value>ommited</Value>
+      <Value>valid_filter</Value>
     </Testcase>
     <Testcase TCNo="112">
       <Value>113</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
       <Value>invalid_syntax</Value>
-      <Value>invalid</Value>
-      <Value>invalid</Value>
+      <Value>omitted</Value>
+      <Value>omitted</Value>
       <Value>restricted</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>typical</Value>
       <Value>invalid</Value>
-      <Value>valid_config</Value>
-      <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
+      <Value>invalid_key</Value>
+      <Value>invalid_style</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="113">
       <Value>114</Value>
-      <Value>na</Value>
-      <Value>na</Value>
-      <Value>valid_mismatch</Value>
-      <Value>omitted</Value>
+      <Value>exists</Value>
+      <Value>empty</Value>
+      <Value>valid_match</Value>
+      <Value>invalid</Value>
       <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
-      <Value>typical</Value>
-      <Value>invalid</Value>
-      <Value>invalid_key</Value>
-      <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>ommited</Value>
+      <Value>ommited</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="114">
       <Value>115</Value>
-      <Value>exists</Value>
-      <Value>invalid_syntax</Value>
-      <Value>omitted</Value>
+      <Value>na</Value>
+      <Value>valid_syntax</Value>
+      <Value>valid_match</Value>
       <Value>valid</Value>
-      <Value>restricted</Value>
+      <Value>file_path</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
-      <Value>invalid</Value>
+      <Value>utf8_standard</Value>
       <Value>ommited</Value>
-      <Value>ommited</Value>
-      <Value>valid_filter</Value>
+      <Value>valid_builtin</Value>
+      <Value>omited</Value>
     </Testcase>
     <Testcase TCNo="115">
       <Value>116</Value>
-      <Value>na</Value>
-      <Value>na</Value>
+      <Value>exists</Value>
+      <Value>valid_syntax</Value>
       <Value>invalid</Value>
-      <Value>invalid</Value>
+      <Value>valid</Value>
       <Value>restricted</Value>
       <Value>file_path</Value>
-      <Value>special_chars</Value>
-      <Value>long_line</Value>
-      <Value>utf16_bom</Value>
-      <Value>invalid_key</Value>
+      <Value>standard_ext</Value>
+      <Value>typical</Value>
+      <Value>invalid</Value>
+      <Value>ommited</Value>
       <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
     <Testcase TCNo="116">
       <Value>117</Value>
-      <Value>na</Value>
-      <Value>invalid_syntax</Value>
-      <Value>valid_mismatch</Value>
-      <Value>invalid</Value>
-      <Value>file_path</Value>
-      <Value>file_path</Value>
-      <Value>no_ext</Value>
-      <Value>long_line</Value>
-      <Value>utf8_standard</Value>
-      <Value>valid_config</Value>
-      <Value>ommited</Value>
-      <Value>valid_filter</Value>
-    </Testcase>
-    <Testcase TCNo="117">
-      <Value>118</Value>
       <Value>exists</Value>
       <Value>valid_syntax</Value>
-      <Value>valid_mismatch</Value>
-      <Value>omitted</Value>
-      <Value>restricted</Value>
+      <Value>valid_match</Value>
+      <Value>valid</Value>
+      <Value>file_path</Value>
       <Value>file_path</Value>
       <Value>special_chars</Value>
       <Value>massive</Value>
       <Value>utf16_bom</Value>
-      <Value>valid_config</Value>
-      <Value>invalid_style</Value>
-      <Value>valid_filter</Value>
-    </Testcase>
-    <Testcase TCNo="118">
-      <Value>119</Value>
-      <Value>exists</Value>
-      <Value>empty</Value>
-      <Value>valid_mismatch</Value>
-      <Value>omitted</Value>
-      <Value>stdout</Value>
-      <Value>file_path</Value>
-      <Value>standard_ext</Value>
-      <Value>na</Value>
-      <Value>invalid</Value>
-      <Value>valid_config</Value>
+      <Value>ommited</Value>
       <Value>invalid_style</Value>
       <Value>raise_on_error</Value>
     </Testcase>
-    <Testcase TCNo="119">
-      <Value>120</Value>
+    <Testcase TCNo="117">
+      <Value>118</Value>
       <Value>missing</Value>
-      <Value>valid_syntax</Value>
-      <Value>omitted</Value>
-      <Value>valid</Value>
-      <Value>restricted</Value>
-      <Value>stdin</Value>
       <Value>na</Value>
-      <Value>na</Value>
-      <Value>utf8_standard</Value>
-      <Value>valid_config</Value>
-      <Value>valid_builtin</Value>
-      <Value>valid_filter</Value>
-    </Testcase>
-    <Testcase TCNo="120">
-      <Value>121</Value>
-      <Value>na</Value>
-      <Value>empty</Value>
-      <Value>valid_match</Value>
-      <Value>valid</Value>
-      <Value>stdout</Value>
+      <Value>invalid</Value>
+      <Value>invalid</Value>
+      <Value>file_path</Value>
       <Value>stdin</Value>
       <Value>na</Value>
       <Value>na</Value>
       <Value>utf8_standard</Value>
       <Value>malformed_syntax</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
+    </Testcase>
+    <Testcase TCNo="118">
+      <Value>119</Value>
+      <Value>missing</Value>
+      <Value>na</Value>
+      <Value>omitted</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>invalid</Value>
+      <Value>ommited</Value>
+      <Value>ommited</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="119">
+      <Value>120</Value>
+      <Value>exists</Value>
+      <Value>empty</Value>
+      <Value>valid_match</Value>
+      <Value>omitted</Value>
+      <Value>file_path</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>valid_config</Value>
+      <Value>valid_builtin</Value>
+      <Value>raise_on_error</Value>
+    </Testcase>
+    <Testcase TCNo="120">
+      <Value>121</Value>
+      <Value>exists</Value>
+      <Value>empty</Value>
+      <Value>valid_mismatch</Value>
+      <Value>omitted</Value>
+      <Value>restricted</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>malformed_syntax</Value>
       <Value>ommited</Value>
       <Value>omited</Value>
+    </Testcase>
+    <Testcase TCNo="121">
+      <Value>122</Value>
+      <Value>exists</Value>
+      <Value>empty</Value>
+      <Value>valid_mismatch</Value>
+      <Value>valid</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>valid_config</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
+    </Testcase>
+    <Testcase TCNo="122">
+      <Value>123</Value>
+      <Value>exists</Value>
+      <Value>invalid_syntax</Value>
+      <Value>valid_mismatch</Value>
+      <Value>invalid</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf8_standard</Value>
+      <Value>invalid_key</Value>
+      <Value>ommited</Value>
+      <Value>omited</Value>
+    </Testcase>
+    <Testcase TCNo="123">
+      <Value>124</Value>
+      <Value>na</Value>
+      <Value>valid_syntax</Value>
+      <Value>valid_match</Value>
+      <Value>omitted</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>valid_config</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="124">
+      <Value>125</Value>
+      <Value>na</Value>
+      <Value>invalid_syntax</Value>
+      <Value>omitted</Value>
+      <Value>valid</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>invalid</Value>
+      <Value>valid_config</Value>
+      <Value>ommited</Value>
+      <Value>omited</Value>
+    </Testcase>
+    <Testcase TCNo="125">
+      <Value>126</Value>
+      <Value>na</Value>
+      <Value>empty</Value>
+      <Value>invalid</Value>
+      <Value>omitted</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf8_standard</Value>
+      <Value>invalid_key</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="126">
+      <Value>127</Value>
+      <Value>exists</Value>
+      <Value>valid_syntax</Value>
+      <Value>invalid</Value>
+      <Value>omitted</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>ommited</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
+    </Testcase>
+    <Testcase TCNo="127">
+      <Value>128</Value>
+      <Value>exists</Value>
+      <Value>na</Value>
+      <Value>valid_match</Value>
+      <Value>omitted</Value>
+      <Value>restricted</Value>
+      <Value>file_path</Value>
+      <Value>special_chars</Value>
+      <Value>typical</Value>
+      <Value>utf16_bom</Value>
+      <Value>malformed_syntax</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
+    </Testcase>
+    <Testcase TCNo="128">
+      <Value>129</Value>
+      <Value>exists</Value>
+      <Value>valid_syntax</Value>
+      <Value>omitted</Value>
+      <Value>valid</Value>
+      <Value>restricted</Value>
+      <Value>file_path</Value>
+      <Value>standard_ext</Value>
+      <Value>typical</Value>
+      <Value>utf8_standard</Value>
+      <Value>ommited</Value>
+      <Value>ommited</Value>
+      <Value>raise_on_error</Value>
+    </Testcase>
+    <Testcase TCNo="129">
+      <Value>130</Value>
+      <Value>exists</Value>
+      <Value>valid_syntax</Value>
+      <Value>invalid</Value>
+      <Value>omitted</Value>
+      <Value>restricted</Value>
+      <Value>file_path</Value>
+      <Value>standard_ext</Value>
+      <Value>massive</Value>
+      <Value>utf8_standard</Value>
+      <Value>malformed_syntax</Value>
+      <Value>ommited</Value>
+      <Value>omited</Value>
+    </Testcase>
+    <Testcase TCNo="130">
+      <Value>131</Value>
+      <Value>exists</Value>
+      <Value>valid_syntax</Value>
+      <Value>valid_mismatch</Value>
+      <Value>valid</Value>
+      <Value>file_path</Value>
+      <Value>file_path</Value>
+      <Value>special_chars</Value>
+      <Value>long_line</Value>
+      <Value>utf8_standard</Value>
+      <Value>ommited</Value>
+      <Value>valid_builtin</Value>
+      <Value>raise_on_error</Value>
+    </Testcase>
+    <Testcase TCNo="131">
+      <Value>132</Value>
+      <Value>exists</Value>
+      <Value>na</Value>
+      <Value>valid_mismatch</Value>
+      <Value>omitted</Value>
+      <Value>restricted</Value>
+      <Value>file_path</Value>
+      <Value>no_ext</Value>
+      <Value>massive</Value>
+      <Value>utf8_standard</Value>
+      <Value>valid_config</Value>
+      <Value>valid_builtin</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="132">
+      <Value>133</Value>
+      <Value>exists</Value>
+      <Value>valid_syntax</Value>
+      <Value>valid_match</Value>
+      <Value>valid</Value>
+      <Value>restricted</Value>
+      <Value>file_path</Value>
+      <Value>standard_ext</Value>
+      <Value>long_line</Value>
+      <Value>invalid</Value>
+      <Value>invalid_key</Value>
+      <Value>valid_builtin</Value>
+      <Value>omited</Value>
+    </Testcase>
+    <Testcase TCNo="133">
+      <Value>134</Value>
+      <Value>exists</Value>
+      <Value>valid_syntax</Value>
+      <Value>invalid</Value>
+      <Value>omitted</Value>
+      <Value>file_path</Value>
+      <Value>file_path</Value>
+      <Value>no_ext</Value>
+      <Value>long_line</Value>
+      <Value>invalid</Value>
+      <Value>malformed_syntax</Value>
+      <Value>invalid_style</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="134">
+      <Value>135</Value>
+      <Value>exists</Value>
+      <Value>empty</Value>
+      <Value>invalid</Value>
+      <Value>omitted</Value>
+      <Value>restricted</Value>
+      <Value>file_path</Value>
+      <Value>standard_ext</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>ommited</Value>
+      <Value>invalid_style</Value>
+      <Value>valid_filter</Value>
+    </Testcase>
+    <Testcase TCNo="135">
+      <Value>136</Value>
+      <Value>missing</Value>
+      <Value>na</Value>
+      <Value>valid_match</Value>
+      <Value>invalid</Value>
+      <Value>restricted</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf8_standard</Value>
+      <Value>ommited</Value>
+      <Value>valid_builtin</Value>
+      <Value>omited</Value>
+    </Testcase>
+    <Testcase TCNo="136">
+      <Value>137</Value>
+      <Value>exists</Value>
+      <Value>na</Value>
+      <Value>omitted</Value>
+      <Value>valid</Value>
+      <Value>file_path</Value>
+      <Value>file_path</Value>
+      <Value>special_chars</Value>
+      <Value>long_line</Value>
+      <Value>utf8_standard</Value>
+      <Value>valid_config</Value>
+      <Value>invalid_style</Value>
+      <Value>raise_on_error</Value>
+    </Testcase>
+    <Testcase TCNo="137">
+      <Value>138</Value>
+      <Value>missing</Value>
+      <Value>na</Value>
+      <Value>valid_mismatch</Value>
+      <Value>omitted</Value>
+      <Value>stdout</Value>
+      <Value>stdin</Value>
+      <Value>na</Value>
+      <Value>na</Value>
+      <Value>utf16_bom</Value>
+      <Value>valid_config</Value>
+      <Value>ommited</Value>
+      <Value>raise_on_error</Value>
+    </Testcase>
+    <Testcase TCNo="138">
+      <Value>139</Value>
+      <Value>exists</Value>
+      <Value>valid_syntax</Value>
+      <Value>valid_mismatch</Value>
+      <Value>invalid</Value>
+      <Value>file_path</Value>
+      <Value>file_path</Value>
+      <Value>standard_ext</Value>
+      <Value>typical</Value>
+      <Value>utf8_standard</Value>
+      <Value>invalid_key</Value>
+      <Value>invalid_style</Value>
+      <Value>omited</Value>
+    </Testcase>
+    <Testcase TCNo="139">
+      <Value>140</Value>
+      <Value>exists</Value>
+      <Value>empty</Value>
+      <Value>omitted</Value>
+      <Value>invalid</Value>
+      <Value>file_path</Value>
+      <Value>file_path</Value>
+      <Value>no_ext</Value>
+      <Value>na</Value>
+      <Value>invalid</Value>
+      <Value>malformed_syntax</Value>
+      <Value>ommited</Value>
+      <Value>raise_on_error</Value>
     </Testcase>
   </Testset>
   <Header>
@@ -1981,11 +2326,11 @@
     <Value>FILTER</Value>
   </Header>
   <Stat-Data>
-    <ExecutionTime>0.076</ExecutionTime>
+    <ExecutionTime>0.058</ExecutionTime>
     <MaxDomainSize>4</MaxDomainSize>
     <MinDomainSize>2</MinDomainSize>
-    <TotalNoOfCombination>7571</TotalNoOfCombination>
-    <TotalNoOfTests>121</TotalNoOfTests>
+    <TotalNoOfCombination>6888</TotalNoOfCombination>
+    <TotalNoOfTests>140</TotalNoOfTests>
     <Algorithm>IPOG</Algorithm>
   </Stat-Data>
 </System>
